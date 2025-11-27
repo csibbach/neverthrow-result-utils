@@ -11,7 +11,7 @@ describe("ResultUtils tests", () => {
 		}
 
 		// Act
-		const result = await ResultUtils.combine([
+		const result = await ResultAsync.combine([
 			asyncMethod(),
 			asyncMethod(),
 			asyncMethod(),
@@ -36,7 +36,7 @@ describe("ResultUtils tests", () => {
 		}
 
 		// Act
-		const result = await ResultUtils.combine([
+		const result = await ResultAsync.combine([
 			asyncMethod(),
 			asyncMethod(),
 			asyncMethod(),
@@ -62,7 +62,7 @@ describe("ResultUtils tests", () => {
 		}
 
 		// Act
-		const result = await ResultUtils.combine([
+		const result = await ResultAsync.combine([
 			asyncMethod(),
 			errorMethod(),
 			asyncMethod(),

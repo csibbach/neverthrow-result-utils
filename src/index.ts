@@ -2,432 +2,6 @@ import delay from "delay";
 import { err, ok, ResultAsync, errAsync } from "neverthrow";
 export class ResultUtils {
 	/**
-	 * Version of combine() with improved typing for heterogeneous lists
-	 * @param asyncResultList
-	 */
-	static combine<
-		T,
-		T2,
-		T3,
-		T4,
-		T5,
-		T6,
-		T7,
-		T8,
-		T9,
-		T10,
-		T11,
-		T12,
-		T13,
-		T14,
-		T15,
-		E,
-		E2,
-		E3,
-		E4,
-		E5,
-		E6,
-		E7,
-		E8,
-		E9,
-		E10,
-		E11,
-		E12,
-		E13,
-		E14,
-		E15
-	>(
-		asyncResultList: [
-			ResultAsync<T, E>,
-			ResultAsync<T2, E2>,
-			ResultAsync<T3, E3>,
-			ResultAsync<T4, E4>,
-			ResultAsync<T5, E5>,
-			ResultAsync<T6, E6>,
-			ResultAsync<T7, E7>,
-			ResultAsync<T8, E8>,
-			ResultAsync<T9, E9>,
-			ResultAsync<T10, E10>,
-			ResultAsync<T11, E11>,
-			ResultAsync<T12, E12>,
-			ResultAsync<T13, E13>,
-			ResultAsync<T14, E14>,
-			ResultAsync<T15, E15>
-		]
-	): ResultAsync<
-		[T, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15],
-		| E
-		| E2
-		| E3
-		| E4
-		| E5
-		| E6
-		| E7
-		| E8
-		| E9
-		| E10
-		| E11
-		| E12
-		| E13
-		| E14
-		| E15
-	>;
-
-	static combine<
-		T,
-		T2,
-		T3,
-		T4,
-		T5,
-		T6,
-		T7,
-		T8,
-		T9,
-		T10,
-		T11,
-		T12,
-		T13,
-		T14,
-		E,
-		E2,
-		E3,
-		E4,
-		E5,
-		E6,
-		E7,
-		E8,
-		E9,
-		E10,
-		E11,
-		E12,
-		E13,
-		E14
-	>(
-		asyncResultList: [
-			ResultAsync<T, E>,
-			ResultAsync<T2, E2>,
-			ResultAsync<T3, E3>,
-			ResultAsync<T4, E4>,
-			ResultAsync<T5, E5>,
-			ResultAsync<T6, E6>,
-			ResultAsync<T7, E7>,
-			ResultAsync<T8, E8>,
-			ResultAsync<T9, E9>,
-			ResultAsync<T10, E10>,
-			ResultAsync<T11, E11>,
-			ResultAsync<T12, E12>,
-			ResultAsync<T13, E13>,
-			ResultAsync<T14, E14>
-		]
-	): ResultAsync<
-		[T, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14],
-		E | E2 | E3 | E4 | E5 | E6 | E7 | E8 | E9 | E10 | E11 | E12 | E13 | E14
-	>;
-
-	static combine<
-		T,
-		T2,
-		T3,
-		T4,
-		T5,
-		T6,
-		T7,
-		T8,
-		T9,
-		T10,
-		T11,
-		T12,
-		T13,
-		E,
-		E2,
-		E3,
-		E4,
-		E5,
-		E6,
-		E7,
-		E8,
-		E9,
-		E10,
-		E11,
-		E12,
-		E13
-	>(
-		asyncResultList: [
-			ResultAsync<T, E>,
-			ResultAsync<T2, E2>,
-			ResultAsync<T3, E3>,
-			ResultAsync<T4, E4>,
-			ResultAsync<T5, E5>,
-			ResultAsync<T6, E6>,
-			ResultAsync<T7, E7>,
-			ResultAsync<T8, E8>,
-			ResultAsync<T9, E9>,
-			ResultAsync<T10, E10>,
-			ResultAsync<T11, E11>,
-			ResultAsync<T12, E12>,
-			ResultAsync<T13, E13>
-		]
-	): ResultAsync<
-		[T, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13],
-		E | E2 | E3 | E4 | E5 | E6 | E7 | E8 | E9 | E10 | E11 | E12 | E13
-	>;
-
-	static combine<
-		T,
-		T2,
-		T3,
-		T4,
-		T5,
-		T6,
-		T7,
-		T8,
-		T9,
-		T10,
-		T11,
-		T12,
-		E,
-		E2,
-		E3,
-		E4,
-		E5,
-		E6,
-		E7,
-		E8,
-		E9,
-		E10,
-		E11,
-		E12
-	>(
-		asyncResultList: [
-			ResultAsync<T, E>,
-			ResultAsync<T2, E2>,
-			ResultAsync<T3, E3>,
-			ResultAsync<T4, E4>,
-			ResultAsync<T5, E5>,
-			ResultAsync<T6, E6>,
-			ResultAsync<T7, E7>,
-			ResultAsync<T8, E8>,
-			ResultAsync<T9, E9>,
-			ResultAsync<T10, E10>,
-			ResultAsync<T11, E11>,
-			ResultAsync<T12, E12>
-		]
-	): ResultAsync<
-		[T, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12],
-		E | E2 | E3 | E4 | E5 | E6 | E7 | E8 | E9 | E10 | E11 | E12
-	>;
-
-	static combine<
-		T,
-		T2,
-		T3,
-		T4,
-		T5,
-		T6,
-		T7,
-		T8,
-		T9,
-		T10,
-		T11,
-		E,
-		E2,
-		E3,
-		E4,
-		E5,
-		E6,
-		E7,
-		E8,
-		E9,
-		E10,
-		E11
-	>(
-		asyncResultList: [
-			ResultAsync<T, E>,
-			ResultAsync<T2, E2>,
-			ResultAsync<T3, E3>,
-			ResultAsync<T4, E4>,
-			ResultAsync<T5, E5>,
-			ResultAsync<T6, E6>,
-			ResultAsync<T7, E7>,
-			ResultAsync<T8, E8>,
-			ResultAsync<T9, E9>,
-			ResultAsync<T10, E10>,
-			ResultAsync<T11, E11>
-		]
-	): ResultAsync<
-		[T, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11],
-		E | E2 | E3 | E4 | E5 | E6 | E7 | E8 | E9 | E10 | E11
-	>;
-
-	static combine<
-		T,
-		T2,
-		T3,
-		T4,
-		T5,
-		T6,
-		T7,
-		T8,
-		T9,
-		T10,
-		E,
-		E2,
-		E3,
-		E4,
-		E5,
-		E6,
-		E7,
-		E8,
-		E9,
-		E10
-	>(
-		asyncResultList: [
-			ResultAsync<T, E>,
-			ResultAsync<T2, E2>,
-			ResultAsync<T3, E3>,
-			ResultAsync<T4, E4>,
-			ResultAsync<T5, E5>,
-			ResultAsync<T6, E6>,
-			ResultAsync<T7, E7>,
-			ResultAsync<T8, E8>,
-			ResultAsync<T9, E9>,
-			ResultAsync<T10, E10>
-		]
-	): ResultAsync<
-		[T, T2, T3, T4, T5, T6, T7, T8, T9, T10],
-		E | E2 | E3 | E4 | E5 | E6 | E7 | E8 | E9 | E10
-	>;
-
-	static combine<
-		T,
-		T2,
-		T3,
-		T4,
-		T5,
-		T6,
-		T7,
-		T8,
-		T9,
-		E,
-		E2,
-		E3,
-		E4,
-		E5,
-		E6,
-		E7,
-		E8,
-		E9
-	>(
-		asyncResultList: [
-			ResultAsync<T, E>,
-			ResultAsync<T2, E2>,
-			ResultAsync<T3, E3>,
-			ResultAsync<T4, E4>,
-			ResultAsync<T5, E5>,
-			ResultAsync<T6, E6>,
-			ResultAsync<T7, E7>,
-			ResultAsync<T8, E8>,
-			ResultAsync<T9, E9>
-		]
-	): ResultAsync<
-		[T, T2, T3, T4, T5, T6, T7, T8, T9],
-		E | E2 | E3 | E4 | E5 | E6 | E7 | E8 | E9
-	>;
-
-	static combine<
-		T,
-		T2,
-		T3,
-		T4,
-		T5,
-		T6,
-		T7,
-		T8,
-		E,
-		E2,
-		E3,
-		E4,
-		E5,
-		E6,
-		E7,
-		E8
-	>(
-		asyncResultList: [
-			ResultAsync<T, E>,
-			ResultAsync<T2, E2>,
-			ResultAsync<T3, E3>,
-			ResultAsync<T4, E4>,
-			ResultAsync<T5, E5>,
-			ResultAsync<T6, E6>,
-			ResultAsync<T7, E7>,
-			ResultAsync<T8, E8>
-		]
-	): ResultAsync<
-		[T, T2, T3, T4, T5, T6, T7, T8],
-		E | E2 | E3 | E4 | E5 | E6 | E7 | E8
-	>;
-
-	static combine<T, T2, T3, T4, T5, T6, T7, E, E2, E3, E4, E5, E6, E7>(
-		asyncResultList: [
-			ResultAsync<T, E>,
-			ResultAsync<T2, E2>,
-			ResultAsync<T3, E3>,
-			ResultAsync<T4, E4>,
-			ResultAsync<T5, E5>,
-			ResultAsync<T6, E6>,
-			ResultAsync<T7, E7>
-		]
-	): ResultAsync<
-		[T, T2, T3, T4, T5, T6, T7],
-		E | E2 | E3 | E4 | E5 | E6 | E7
-	>;
-	static combine<T, T2, T3, T4, T5, T6, E, E2, E3, E4, E5, E6>(
-		asyncResultList: [
-			ResultAsync<T, E>,
-			ResultAsync<T2, E2>,
-			ResultAsync<T3, E3>,
-			ResultAsync<T4, E4>,
-			ResultAsync<T5, E5>,
-			ResultAsync<T6, E6>
-		]
-	): ResultAsync<[T, T2, T3, T4, T5, T6], E | E2 | E3 | E4 | E5 | E6>;
-	static combine<T, T2, T3, T4, T5, E, E2, E3, E4, E5>(
-		asyncResultList: [
-			ResultAsync<T, E>,
-			ResultAsync<T2, E2>,
-			ResultAsync<T3, E3>,
-			ResultAsync<T4, E4>,
-			ResultAsync<T5, E5>
-		]
-	): ResultAsync<[T, T2, T3, T4, T5], E | E2 | E3 | E4 | E5>;
-	static combine<T, T2, T3, T4, E, E2, E3, E4>(
-		asyncResultList: [
-			ResultAsync<T, E>,
-			ResultAsync<T2, E2>,
-			ResultAsync<T3, E3>,
-			ResultAsync<T4, E4>
-		]
-	): ResultAsync<[T, T2, T3, T4], E | E2 | E3 | E4>;
-	static combine<T, T2, T3, E, E2, E3>(
-		asyncResultList: [
-			ResultAsync<T, E>,
-			ResultAsync<T2, E2>,
-			ResultAsync<T3, E3>
-		]
-	): ResultAsync<[T, T2, T3], E | E2 | E3>;
-	static combine<T, T2, E, E2>(
-		asyncResultList: [ResultAsync<T, E>, ResultAsync<T2, E2>]
-	): ResultAsync<[T, T2], E | E2>;
-	static combine<T, E>(
-		asyncResultList: ResultAsync<T, E>[]
-	): ResultAsync<T[], E>;
-	static combine<T, E>(
-		asyncResultList: ResultAsync<T, E>[]
-	): ResultAsync<T[], E> {
-		return ResultAsync.combine(asyncResultList) as ResultAsync<T[], E>;
-	}
-
-	/**
 	 * Given a list of ResultAsync, it will return the result only from the
 	 * first that completes.
 	 * @param asyncResultList
@@ -443,8 +17,11 @@ export class ResultUtils {
 
 	/**
 	 * Executes a list of functions that return ResultAsync one at a time,
-	 * rather than in parrallel. Semantically identical to combine, but the
-	 * order or execution is different.
+	 * rather than in parrallel. Semantically similar to combine, but the
+	 * order or execution is different. Instead of taking an array of ResultAsync
+	 * like combine(), it takes a list of generator functions that return ResultAsync.
+	 * The functions will be executed sequentially, and the results will be returned in
+	 * the order they were executed.
 	 * @param funcList
 	 * @returns
 	 */
@@ -572,7 +149,7 @@ export class ResultUtils {
 	): ResultAsync<T[], E> {
 		const filterVals = new Array<T>();
 
-		return ResultUtils.combine(
+		return ResultAsync.combine(
 			arr.map((val) => {
 				return callback(val).map((result) => {
 					if (result) {
@@ -590,6 +167,7 @@ export class ResultUtils {
 	 * This works like a normal array map() call, except the callbacks return ResultAsync.
 	 * It will combine all the results and return a single ResultAsync with an array of the mapped
 	 * values.
+	 * This is just a handy way to do ResultAsync.combine(values.map((val) => okAsync(val))).
 	 * @param arr The source array of objects
 	 * @param callback A function that returns a ResultAsync and a value
 	 * @returns A ResultAsync containing an array of the mapped values or the first error.
@@ -600,7 +178,7 @@ export class ResultUtils {
 	): ResultAsync<U[], E> {
 		const mapVals = new Array<U>();
 
-		return ResultUtils.combine(
+		return ResultAsync.combine(
 			arr.map((val) => {
 				return callback(val).map((result) => {
 					mapVals.push(result);
@@ -611,9 +189,15 @@ export class ResultUtils {
 		});
 	}
 
+	/**
+	 * This is a ResultAsync version of the delay() function from the delay package. It lets
+	 * you use Neverthrow semantics for delays.
+	 * @param ms The number of milliseconds to delay for.
+	 * @returns
+	 */
 	static delay(ms: number): ResultAsync<void, never> {
 		return ResultAsync.fromSafePromise(
-			new Promise((resolve) => {
+			new Promise<void>((resolve) => {
 				setTimeout(() => {
 					resolve();
 				}, ms);
